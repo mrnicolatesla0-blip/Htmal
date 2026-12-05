@@ -26,7 +26,6 @@ async def published_feed():
             "title": "VideoHub | A New Video Universe",
             "channel": "VideoHub Originals",
             "description": "The cinematic VideoHub introduction.",
-            "thumbnail": "/static/videos/videohub_intro-poster.jpg",
             "video_url": "/static/videos/videohub_intro.mp4",
             "platform": "VIDEOHUB"
         }]
