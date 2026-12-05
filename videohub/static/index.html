@@ -1,9 +1,38 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><title>VideoHub | Discover more</title><link rel="stylesheet" href="/static/styles.css"></head>
-<body><header><a class="brand" href="/">▶ VIDEO<span>HUB</span></a><span class="pill">S01 · EARLY ACCESS</span></header>
-<main><section class="hero"><small>YOUR VIDEO UNIVERSE</small><h1>Everything worth watching.<br><em>One place.</em></h1><p>Explore videos across the internet without endless tab-hopping.</p>
-<form id="search-form"><input id="search-input" minlength="2" maxlength="100" placeholder="Search videos, creators, topics..." required><button>Explore ↗</button></form>
-<div class="platforms">AVAILABLE NOW&nbsp; <b>▶ YouTube</b> &nbsp; Instagram · SOON &nbsp; Facebook · SOON &nbsp; Snapchat · SOON</div></section>
-<section class="feed"><div class="heading"><div><small>THE DISCOVERY FEED</small><h2 id="results-title">Made for your curiosity</h2></div><span id="count">S01 · YOUTUBE</span></div><div id="status">Your next rabbit hole starts here.<p>Search a topic above to discover public YouTube videos.</p></div><div id="grid"></div><button id="more" hidden>Load more ↓</button></section></main>
-<footer>VIDEOHUB · One destination. Multiple platforms.</footer>
-<div id="modal"><div class="shade"></div><div class="dialog"><button id="close">×</button><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><h3 id="playing-title"></h3><p id="playing-channel"></p></div></div><script src="/static/app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><meta name="description" content="VideoHub brings your video discovery into one beautiful place.">
+<title>VideoHub | One feed. Many worlds.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar"><a class="brand" href="/" aria-label="VideoHub home"><span class="brand-mark">▶</span><span>video<span class="brand-accent">hub</span></span></a>
+<nav class="main-nav"><a class="nav-link active" href="#home">Discover</a><a class="nav-link" href="#feed">Explore</a><a class="nav-link" href="#platforms">Platforms</a></nav>
+<div class="top-actions"><span class="status-dot"></span><span class="live-label">PREVIEW BUILD</span><button class="icon-btn" id="search-focus" aria-label="Focus search">⌕</button></div>
+</header>
+<main id="home">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT WATCH STARTS HERE</div>
+<h1>One feed.<br><span class="gradient-text">Many worlds.</span></h1>
+<p class="hero-description">Discover the videos you love, all in one place. Less searching, more watching. Welcome to your new video universe.</p>
+<form id="search-form" class="search-bar"><span class="search-icon">⌕</span><input id="search-input" minlength="2" maxlength="100" placeholder="Search videos, creators, ideas..." autocomplete="off" required><button type="submit">Explore <span>↗</span></button></form>
+<div class="search-hint"><span class="hint-key">↵</span> Press enter to search <span class="hint-sep">•</span> Powered by YouTube</div>
+<div class="platform-row"><span class="platform-label">YOUR VIDEO UNIVERSE</span><span class="platform-chip yt"><b>▶</b> YouTube <i>LIVE</i></span><span class="platform-chip"><b>◎</b> Instagram <i>SOON</i></span><span class="platform-chip"><b>f</b> Facebook <i>SOON</i></span></div>
+</div>
+<div class="hero-art" aria-label="VideoHub abstract visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="hero-glow"></div><div class="hero-play"><div class="play-core">▶</div><span class="orbit-label label-one">DISCOVER</span><span class="orbit-label label-two">WATCH</span><span class="orbit-label label-three">REPEAT</span></div><div class="floating-card card-top"><span class="mini-icon">✦</span><span><b>Find your next</b><small>favorite thing</small></span></div><div class="floating-card card-bottom"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span><b>One destination</b><small>Endless curiosity</small></span></div></div>
+</section>
+<section class="platform-section" id="platforms"><div class="section-kicker">BUILT TO BRING IT TOGETHER</div><div class="platform-heading"><h2>Your platforms.<br><span>One experience.</span></h2><p>We’re building a simpler way to discover videos across the places you already love.</p></div><div class="platform-cards"><article class="platform-card active-platform"><div class="platform-symbol youtube-symbol">▶</div><div><h3>YouTube</h3><p>Search and watch through official embeds.</p></div><span class="platform-state available">AVAILABLE</span></article><article class="platform-card"><div class="platform-symbol insta-symbol">◎</div><div><h3>Instagram</h3><p>Integration exploration in progress.</p></div><span class="platform-state">COMING LATER</span></article><article class="platform-card"><div class="platform-symbol fb-symbol">f</div><div><h3>Facebook</h3><p>Integration exploration in progress.</p></div><span class="platform-state">COMING LATER</span></article></div></section>
+<section class="feed-section" id="feed"><div class="feed-head"><div><div class="section-kicker">THE DISCOVERY FEED</div><h2 id="results-title">A little inspiration?</h2><p id="feed-subtitle">Pick a topic and let curiosity take over.</p></div><span class="feed-tag"><span class="status-dot"></span> YOUTUBE DISCOVERY</span></div>
+<div class="category-row" id="categories"><button class="category active" data-query="trending technology">✦ Trending</button><button class="category" data-query="science explained">Science</button><button class="category" data-query="cinematic travel">Travel</button><button class="category" data-query="music performances">Music</button><button class="category" data-query="gaming highlights">Gaming</button><button class="category" data-query="space documentary">Space</button></div>
+<div id="status" class="empty-state"><div class="empty-icon">⌕</div><h3>Your next rabbit hole is waiting.</h3><p>Search above or choose a category to discover videos.</p></div><div id="grid" class="video-grid"></div><div class="load-wrap"><button id="more" class="load-more" hidden>Load more videos <span>↓</span></button></div>
+</section>
+<section class="bottom-cta"><div><span class="section-kicker">THE JOURNEY STARTS HERE</span><h2>Curiosity looks good on you.</h2><p>One search can take you anywhere.</p></div><a href="#home" class="back-top">Back to top ↑</a></section>
+</main>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark">▶</span><span>video<span class="brand-accent">hub</span></span></a><span>ONE FEED. MANY WORLDS.</span><span>EARLY ACCESS · S01</span></footer>
+<div id="modal" class="modal" aria-hidden="true"><div class="shade"></div><div class="dialog"><button id="close" class="close-btn" aria-label="Close player">×</button><div class="player-frame"><iframe id="player" title="Video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="player-meta"><h3 id="playing-title"></h3><p id="playing-channel"></p></div></div></div>
+<div id="toast" class="toast" role="status"></div><script src="/static/app.js"></script>
+</body></html>
