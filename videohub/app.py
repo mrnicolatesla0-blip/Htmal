@@ -14,6 +14,24 @@ app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 async def home():
     return FileResponse(BASE / "static" / "index.html")
 
+@app.get("/api/feed")
+async def published_feed():
+    """Return locally hosted VideoHub originals that are present on disk."""
+    video_file = BASE / "static" / "videos" / "videohub_intro.mp4"
+    if not video_file.is_file():
+        return {"items": []}
+    return {
+        "items": [{
+            "id": "videohub-intro",
+            "title": "VideoHub | A New Video Universe",
+            "channel": "VideoHub Originals",
+            "description": "The cinematic VideoHub introduction.",
+            "thumbnail": "/static/videos/videohub_intro-poster.jpg",
+            "video_url": "/static/videos/videohub_intro.mp4",
+            "platform": "VIDEOHUB"
+        }]
+    }
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "youtube_configured": bool(KEY)}
